@@ -1,6 +1,9 @@
 # PriceRecord
-
 **Know what it cost before you buy.** PriceRecord is a self-hosted price tracker: paste a product link, and it records the price over time and alerts you when it drops.
+
+**Live demo:** https://pricerecord-1.onrender.com
+
+Price checks run from a local machine, as some stores block requests from cloud servers. The demo's first load can take about a minute.
 
 ![PriceRecord home page](screenshots/home.png)
 ![Tracked products](screenshots/products.png)
