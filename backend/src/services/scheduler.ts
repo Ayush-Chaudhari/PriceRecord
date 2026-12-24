@@ -235,7 +235,7 @@ async function checkPrices(): Promise<void> {
 
 export function startScheduler(): void {
   // Run every minute
-  cron.schedule('* * * * *', () => {
+  cron.schedule('0 * * * *', () => {
     checkPrices().catch(console.error);
   });
 
