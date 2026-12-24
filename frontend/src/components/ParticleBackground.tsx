@@ -86,7 +86,7 @@ export default function ParticleBackground() {
         }
 
         [data-theme="light"] .particle-layer {
-          --particle-color: #6366f1;
+          --particle-color: #f03603;
         }
 
         /* Dark mode - white particles */

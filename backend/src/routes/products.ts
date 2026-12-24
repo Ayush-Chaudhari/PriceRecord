@@ -1,3 +1,4 @@
+import pool from '../config/database';
 import { Router, Response } from 'express';
 import { AuthRequest, authMiddleware } from '../middleware/auth';
 import { productQueries, priceHistoryQueries, stockStatusHistoryQueries } from '../models';
@@ -65,7 +66,7 @@ router.post('/', async (req: AuthRequest, res: Response) => {
       await priceHistoryQueries.create(
         product.id,
         selectedPrice,
-        'USD', // TODO: Get currency from selection
+        scrapedData.price?.currency || 'USD',
         null
       );
 
@@ -177,6 +178,29 @@ router.post('/', async (req: AuthRequest, res: Response) => {
     }
     console.error('Error adding product:', error);
     res.status(500).json({ error: 'Failed to add product' });
+  }
+});
+
+router.get('/trending', async (_req: AuthRequest, res: Response) => {
+  try {
+    const result = await pool.query(`
+      SELECT p.url, MAX(p.name) AS name, MAX(p.image_url) AS image_url,
+             MAX(cur.price) AS price, MAX(cur.currency) AS currency,
+             COUNT(DISTINCT p.user_id)::int AS trackers,
+             MAX((wk.price - cur.price) / NULLIF(wk.price, 0) * 100)::float AS drop_pct
+      FROM products p
+      JOIN LATERAL (SELECT price, currency FROM price_history
+        WHERE product_id = p.id ORDER BY recorded_at DESC LIMIT 1) cur ON true
+      JOIN LATERAL (SELECT price FROM price_history
+        WHERE product_id = p.id AND recorded_at >= NOW() - INTERVAL '7 days'
+        ORDER BY recorded_at LIMIT 1) wk ON true
+      GROUP BY p.url
+      ORDER BY trackers DESC, drop_pct DESC NULLS LAST
+      LIMIT 6`);
+    res.json(result.rows);
+  } catch (error) {
+    console.error('Error fetching trending:', error);
+    res.status(500).json({ error: 'Failed to fetch trending products' });
   }
 });
 

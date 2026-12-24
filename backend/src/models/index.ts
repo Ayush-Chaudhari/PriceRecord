@@ -398,7 +398,9 @@ export interface ProductWithSparkline extends ProductWithLatestPrice {
 export const productQueries = {
   findByUserId: async (userId: number): Promise<ProductWithLatestPrice[]> => {
     const result = await pool.query(
-      `SELECT p.*, ph.price as current_price, ph.currency, ph.ai_status
+      `SELECT p.*, ph.price as current_price, ph.currency, ph.ai_status,
+         (SELECT o.price FROM price_history o WHERE o.product_id = p.id AND o.price <> ph.price
+          ORDER BY o.recorded_at DESC LIMIT 1) AS previous_price
        FROM products p
        LEFT JOIN LATERAL (
          SELECT price, currency, ai_status FROM price_history
@@ -416,7 +418,9 @@ export const productQueries = {
   findByUserIdWithSparkline: async (userId: number): Promise<ProductWithSparkline[]> => {
     // Get all products with current price
     const productsResult = await pool.query(
-      `SELECT p.*, ph.price as current_price, ph.currency, ph.ai_status
+      `SELECT p.*, ph.price as current_price, ph.currency, ph.ai_status,
+         (SELECT o.price FROM price_history o WHERE o.product_id = p.id AND o.price <> ph.price
+          ORDER BY o.recorded_at DESC LIMIT 1) AS previous_price
        FROM products p
        LEFT JOIN LATERAL (
          SELECT price, currency, ai_status FROM price_history
@@ -490,7 +494,9 @@ export const productQueries = {
 
   findById: async (id: number, userId: number): Promise<ProductWithLatestPrice | null> => {
     const result = await pool.query(
-      `SELECT p.*, ph.price as current_price, ph.currency, ph.ai_status
+      `SELECT p.*, ph.price as current_price, ph.currency, ph.ai_status,
+         (SELECT o.price FROM price_history o WHERE o.product_id = p.id AND o.price <> ph.price
+          ORDER BY o.recorded_at DESC LIMIT 1) AS previous_price
        FROM products p
        LEFT JOIN LATERAL (
          SELECT price, currency, ai_status FROM price_history

@@ -44,7 +44,7 @@ function formatPrice(price: number | string | null, currency: string | null): st
   if (price === null || price === undefined) return '-';
   const numPrice = typeof price === 'string' ? parseFloat(price) : price;
   if (isNaN(numPrice)) return '-';
-  const symbol = currency === 'EUR' ? '\u20AC' : currency === 'GBP' ? '\u00A3' : currency === 'CHF' ? 'CHF ' : '$';
+  const symbol = currency === 'INR' ? '₹' : currency === 'EUR' ? '\u20AC' : currency === 'GBP' ? '\u00A3' : currency === 'CHF' ? 'CHF ' : '$';
   return `${symbol}${numPrice.toFixed(2)}`;
 }
 
@@ -232,7 +232,7 @@ export default function NotificationHistory() {
         }
 
         .notification-type-badge.stock_change {
-          background: rgba(99, 102, 241, 0.1);
+          background: rgba(240, 54, 3, 0.1);
           color: var(--primary);
         }
 

@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Layout from '../components/Layout';
 import ProductCard from '../components/ProductCard';
 import ProductForm from '../components/ProductForm';
+import Trending from '../components/Trending';
 import PriceSelectionModal from '../components/PriceSelectionModal';
 import { productsApi, pricesApi, Product, PriceReviewResponse } from '../api/client';
 
@@ -441,7 +442,7 @@ export default function Dashboard() {
         .search-input:focus {
           outline: none;
           border-color: var(--primary);
-          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+          box-shadow: 0 0 0 3px rgba(240, 54, 3, 0.1);
         }
 
         .search-input::placeholder {
@@ -472,7 +473,7 @@ export default function Dashboard() {
         .sort-select:focus {
           outline: none;
           border-color: var(--primary);
-          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+          box-shadow: 0 0 0 3px rgba(240, 54, 3, 0.1);
         }
 
         .filter-select {
@@ -492,7 +493,7 @@ export default function Dashboard() {
         .filter-select:focus {
           outline: none;
           border-color: var(--primary);
-          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+          box-shadow: 0 0 0 3px rgba(240, 54, 3, 0.1);
         }
 
         .sort-order-btn {
@@ -516,7 +517,7 @@ export default function Dashboard() {
         .sort-order-btn:focus {
           outline: none;
           border-color: var(--primary);
-          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+          box-shadow: 0 0 0 3px rgba(240, 54, 3, 0.1);
         }
 
         .sort-order-btn svg {
@@ -741,7 +742,7 @@ export default function Dashboard() {
       `}</style>
 
       <div className="dashboard-header">
-        <h1 className="dashboard-title">Your Tracked Products</h1>
+        <h1 className="dashboard-title">Know what it cost before you buy</h1>
         <p className="dashboard-subtitle">
           Monitor prices and get notified when they drop
         </p>
@@ -762,6 +763,8 @@ export default function Dashboard() {
       />
 
       {error && <div className="alert alert-error">{error}</div>}
+
+      <Trending />
 
       {/* Dashboard Summary */}
       {!isLoading && dashboardSummary && dashboardSummary.totalProducts > 0 && (

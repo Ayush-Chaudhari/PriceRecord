@@ -53,7 +53,7 @@ export default function Sparkline({
   const trend = lastPrice < firstPrice ? 'down' : lastPrice > firstPrice ? 'up' : 'flat';
 
   // Determine color based on trend (green for down = good, red for up = bad for prices)
-  const lineColor = color || (trend === 'down' ? '#10b981' : trend === 'up' ? '#ef4444' : '#6366f1');
+  const lineColor = color || (trend === 'down' ? '#10b981' : trend === 'up' ? '#ef4444' : '#f03603');
 
   // Create SVG path
   const padding = 4;

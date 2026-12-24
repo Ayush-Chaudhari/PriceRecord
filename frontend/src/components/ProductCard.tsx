@@ -82,7 +82,7 @@ export default function ProductCard({ product, onDelete, onRefresh, isSelected, 
     const numPrice = typeof price === 'string' ? parseFloat(price) : price;
     if (isNaN(numPrice)) return 'N/A';
     const currencySymbol =
-      currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency === 'CHF' ? 'CHF ' : '$';
+      currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency === 'CHF' ? 'CHF ' : '$';
     return `${currencySymbol}${numPrice.toFixed(2)}`;
   };
 
@@ -536,6 +536,9 @@ export default function ProductCard({ product, onDelete, onRefresh, isSelected, 
                 {formatPrice(product.current_price, product.currency)}
               </span>
               <AIStatusBadge status={product.ai_status} size="small" />
+              {product.previous_price != null && (
+                <span className="was">was <s>{formatPrice(product.previous_price, product.currency)}</s></span>
+              )}
             </div>
             {product.price_change_7d !== null && product.price_change_7d !== undefined && (
               <span className={`product-price-change ${priceChangeClass}`}>

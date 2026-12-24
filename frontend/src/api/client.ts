@@ -75,6 +75,7 @@ export interface Product {
   sparkline?: SparklinePoint[];
   price_change_7d?: number | null;
   min_price?: number | null;
+  previous_price?: number | null;
 }
 
 export interface ProductWithStats extends Product {

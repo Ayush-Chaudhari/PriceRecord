@@ -59,7 +59,7 @@ export default function PriceChart({
   };
 
   const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency === 'CHF' ? 'CHF ' : '$';
+    currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency === 'CHF' ? 'CHF ' : '$';
 
   const chartData = prices.map((p) => ({
     date: new Date(p.recorded_at).getTime(),
@@ -252,17 +252,17 @@ export default function PriceChart({
             />
             <ReferenceLine
               y={avgPrice}
-              stroke="#6366f1"
+              stroke="#f03603"
               strokeDasharray="5 5"
               label=""
             />
             <Line
               type="monotone"
               dataKey="price"
-              stroke="#6366f1"
+              stroke="#f03603"
               strokeWidth={2}
-              dot={{ fill: '#6366f1', strokeWidth: 0, r: 3 }}
-              activeDot={{ r: 5, stroke: '#6366f1', strokeWidth: 2, fill: 'white' }}
+              dot={{ fill: '#f03603', strokeWidth: 0, r: 3 }}
+              activeDot={{ r: 5, stroke: '#f03603', strokeWidth: 2, fill: 'white' }}
             />
           </LineChart>
         </ResponsiveContainer>

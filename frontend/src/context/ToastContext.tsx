@@ -107,7 +107,7 @@ function ToastContainer({ toasts, onRemove }: ToastContainerProps) {
         }
 
         .toast.toast-info {
-          background: #6366f1;
+          background: #f03603;
           color: white;
         }
 

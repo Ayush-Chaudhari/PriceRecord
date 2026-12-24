@@ -804,7 +804,7 @@ export default function Settings() {
         .settings-form-group input:focus {
           outline: none;
           border-color: var(--primary);
-          box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+          box-shadow: 0 0 0 2px rgba(240, 54, 3, 0.1);
         }
 
         .settings-form-group input:disabled {
@@ -1052,7 +1052,7 @@ export default function Settings() {
               flexDirection: 'column',
               gap: '0.25rem',
             }}>
-              <span>PriceGhost v{versionInfo.version}</span>
+              <span>PriceRecord v{versionInfo.version}</span>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <a
                   href="https://github.com/clucraft/PriceGhost/blob/main/CHANGELOG.md"
@@ -1945,7 +1945,7 @@ export default function Settings() {
                   <h2 className="settings-section-title">System Settings</h2>
                 </div>
                 <p className="settings-section-description">
-                  Configure system-wide settings for PriceGhost.
+                  Configure system-wide settings for PriceRecord.
                 </p>
 
                 <div className="settings-toggle">

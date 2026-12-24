@@ -1,11 +1,11 @@
 {
-  "name": "PriceGhost",
-  "short_name": "PriceGhost",
+  "name": "PriceRecord",
+  "short_name": "PriceRecord",
   "description": "Track product prices and get notified when they drop",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
-  "theme_color": "#6366f1",
+  "theme_color": "#f03603",
   "orientation": "portrait-primary",
   "icons": [
     {

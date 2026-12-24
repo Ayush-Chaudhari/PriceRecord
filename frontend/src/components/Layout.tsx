@@ -128,7 +128,7 @@ export default function Layout({ children }: LayoutProps) {
           background: linear-gradient(90deg, var(--primary) 0%, var(--primary) 20%, transparent 100%);
           -webkit-background-clip: text;
           background-clip: text;
-          text-shadow: 0 0 12px var(--primary-glow, rgba(99, 102, 241, 0.5));
+          text-shadow: 0 0 12px var(--primary-glow, rgba(240, 54, 3, 0.5));
         }
 
         [data-theme="dark"] {
@@ -138,7 +138,7 @@ export default function Layout({ children }: LayoutProps) {
 
         [data-theme="light"] {
           --ghost-glow: rgba(100, 100, 100, 0.25);
-          --primary-glow: rgba(99, 102, 241, 0.4);
+          --primary-glow: rgba(240, 54, 3, 0.4);
         }
 
         .navbar-user {
@@ -302,7 +302,7 @@ export default function Layout({ children }: LayoutProps) {
             <img src="/icon.svg" alt="" className="navbar-brand-icon" />
             <span className="navbar-brand-text">
               <span>Price</span>
-              <span className="navbar-brand-ghost">Ghost</span>
+              <span className="navbar-brand-ghost">Record</span>
             </span>
           </Link>
 

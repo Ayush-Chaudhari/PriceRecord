@@ -64,7 +64,7 @@ export default function PriceSelectionModal({
   };
 
   const formatPrice = (price: number, currency: string) => {
-    const symbol = currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency === 'CHF' ? 'CHF ' : '$';
+    const symbol = currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency === 'CHF' ? 'CHF ' : '$';
     return `${symbol}${price.toFixed(2)}`;
   };
 
@@ -194,7 +194,7 @@ export default function PriceSelectionModal({
 
         .price-candidate.selected {
           border-color: var(--primary);
-          background: rgba(99, 102, 241, 0.1);
+          background: rgba(240, 54, 3, 0.1);
         }
 
         .price-candidate-header {

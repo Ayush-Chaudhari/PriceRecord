@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import PriceChart from '../components/PriceChart';
 import StockTimeline from '../components/StockTimeline';
+import PriceLog from '../components/PriceLog';
 import AIStatusBadge from '../components/AIStatusBadge';
 import { useToast } from '../context/ToastContext';
 import {
@@ -167,7 +168,7 @@ export default function ProductDetail() {
     const numPrice = typeof price === 'string' ? parseFloat(price) : price;
     if (isNaN(numPrice)) return 'N/A';
     const currencySymbol =
-      currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency === 'CHF' ? 'CHF ' : '$';
+      currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency === 'CHF' ? 'CHF ' : '$';
     return `${currencySymbol}${numPrice.toFixed(2)}`;
   };
 
@@ -396,7 +397,7 @@ export default function ProductDetail() {
         .product-detail-meta-select:focus {
           outline: none;
           border-color: var(--primary);
-          box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+          box-shadow: 0 0 0 2px rgba(240, 54, 3, 0.1);
         }
 
         .product-detail-meta-select:disabled {
@@ -536,6 +537,8 @@ export default function ProductDetail() {
         onRangeChange={handleRangeChange}
       />
 
+      <PriceLog prices={prices} currency={product.currency || 'USD'} />
+
       <StockTimeline productId={productId} days={30} />
 
       {notificationSettings && (
@@ -635,7 +638,7 @@ export default function ProductDetail() {
             .notification-form-group input[type="number"]:focus {
               outline: none;
               border-color: var(--primary);
-              box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+              box-shadow: 0 0 0 2px rgba(240, 54, 3, 0.1);
             }
 
             .notification-form-group .hint {

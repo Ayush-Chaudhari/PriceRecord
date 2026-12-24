@@ -51,7 +51,7 @@ function formatPrice(price: number | string | null, currency: string | null): st
   if (price === null || price === undefined) return '';
   const numPrice = typeof price === 'string' ? parseFloat(price) : price;
   if (isNaN(numPrice)) return '';
-  const symbol = currency === 'EUR' ? '\u20AC' : currency === 'GBP' ? '\u00A3' : '$';
+  const symbol = currency === 'INR' ? '₹' : currency === 'EUR' ? '\u20AC' : currency === 'GBP' ? '\u00A3' : '$';
   return `${symbol}${numPrice.toFixed(2)}`;
 }
 
